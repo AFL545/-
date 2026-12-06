@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кафе «5 Тарелок» — домашняя кухня и мангал</title>
+<style>
+    :root {
+        --bg: #14100c;
+        --card: #1f1812;
+        --accent: #e8b04b;
+        --accent2: #c96a2b;
+        --text: #f0e6d8;
+        --muted: #b3a48f;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+    }
+
+    /* ---------- Шапка ---------- */
+    nav {
+        position: sticky; top: 0; z-index: 100;
+        display: flex; align-items: center; gap: 28px;
+        padding: 14px 6%;
+        background: rgba(20, 16, 12, 0.85);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(232, 176, 75, 0.25);
+    }
+    .nav-logo {
+        display: flex; align-items: center; gap: 10px;
+        font-weight: 700; font-size: 18px; color: var(--accent);
+        text-decoration: none;
+    }
+    .nav-logo img {
+        width: 40px; height: 40px; border-radius: 50%;
+        object-fit: cover; border: 2px solid var(--accent);
+        box-shadow: 0 0 12px rgba(232, 176, 75, 0.5);
+    }
+    nav a.link {
+        color: var(--text); text-decoration: none; font-size: 15px;
+        transition: color 0.2s;
+    }
+    nav a.link:hover { color: var(--accent); }
+    nav .spacer { flex: 1; }
+    .nav-phone {
+        background: linear-gradient(135deg, var(--accent2), var(--accent));
+        color: #1a1208 !important; font-weight: 700;
+        padding: 9px 20px; border-radius: 30px;
+    }
+
+    /* ---------- Первый экран ---------- */
+    header {
+        min-height: 88vh;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        text-align: center; padding: 40px 6%;
+        background: linear-gradient(rgba(15, 10, 6, 0.72), rgba(15, 10, 6, 0.92)),
+                    url("images/platter.webp") center/cover no-repeat;
+    }
+    .logo-badge {
+        width: 180px; height: 180px; border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--accent);
+        box-shadow: 0 0 45px rgba(232, 176, 75, 0.45),
+                    0 0 90px rgba(201, 106, 43, 0.3);
+        animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+        0%, 100% { box-shadow: 0 0 35px rgba(232, 176, 75, 0.4); }
+        50%      { box-shadow: 0 0 60px rgba(232, 176, 75, 0.65); }
+    }
+    header h1 {
+        margin-top: 28px; font-size: clamp(34px, 6vw, 58px);
+        letter-spacing: 4px; text-transform: uppercase;
+    }
+    header h1 span { color: var(--accent); }
+    header p.tagline {
+        margin-top: 12px; font-size: 19px; color: var(--muted);
+        max-width: 560px;
+    }
+    .hero-buttons { margin-top: 36px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+        padding: 15px 38px; border-radius: 40px; font-size: 16px;
+        font-weight: 700; text-decoration: none; letter-spacing: 1px;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-main {
+        background: linear-gradient(135deg, var(--accent2), var(--accent));
+        color: #1a1208; box-shadow: 0 0 25px rgba(232, 176, 75, 0.35);
+    }
+    .btn-ghost {
+        border: 2px solid var(--accent); color: var(--accent);
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(232, 176, 75, 0.45); }
+
+    /* ---------- Секции ---------- */
+    section { padding: 80px 6%; max-width: 1150px; margin: 0 auto; }
+    h2 {
+        font-size: 34px; text-align: center; margin-bottom: 10px;
+        text-transform: uppercase; letter-spacing: 2px;
+    }
+    h2 span { color: var(--accent); }
+    .subtitle { text-align: center; color: var(--muted); margin-bottom: 48px; }
+    .line {
+        width: 70px; height: 3px; margin: 14px auto 0;
+        background: linear-gradient(90deg, var(--accent2), var(--accent));
+        border-radius: 2px;
+    }
+
+    /* О нас */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .about-grid img {
+        width: 100%; border-radius: 16px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+    .about-grid p { color: var(--muted); font-size: 17px; margin-bottom: 16px; }
+
+    /* Галерея */
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .gallery img {
+        width: 100%; height: 220px; object-fit: cover; border-radius: 14px;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .gallery img:hover {
+        transform: scale(1.04);
+        box-shadow: 0 10px 35px rgba(232, 176, 75, 0.25);
+    }
+
+    /* Меню */
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .dish {
+        background: var(--card); border-radius: 16px; overflow: hidden;
+        border: 1px solid rgba(232, 176, 75, 0.15);
+        transition: transform 0.25s, border-color 0.25s;
+    }
+    .dish:hover { transform: translateY(-6px); border-color: var(--accent); }
+    .dish img { width: 100%; height: 190px; object-fit: cover; }
+    .dish-body { padding: 20px; }
+    .dish-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .dish-top h3 { font-size: 19px; }
+    .price { color: var(--accent); font-weight: 700; white-space: nowrap; }
+    .dish p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+    .menu-note {
+        margin-top: 26px; text-align: center; color: var(--muted);
+        font-size: 14px; font-style: italic;
+    }
+
+    /* Контакты */
+    .contacts-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
+    }
+    .contact-card {
+        background: var(--card); border-radius: 16px; padding: 34px;
+        border: 1px solid rgba(232, 176, 75, 0.15);
+    }
+    .contact-card h3 { color: var(--accent); margin-bottom: 18px; font-size: 20px; }
+    .contact-card p, .contact-card li { color: var(--muted); margin-bottom: 10px; }
+    .contact-card a { color: var(--text); text-decoration: none; }
+    .contact-card a:hover { color: var(--accent); }
+    .contact-card ul { list-style: none; }
+
+    footer {
+        text-align: center; padding: 30px; color: var(--muted);
+        font-size: 14px; border-top: 1px solid rgba(232, 176, 75, 0.2);
+    }
+
+    @media (max-width: 800px) {
+        .about-grid, .contacts-grid { grid-template-columns: 1fr; }
+        .gallery { grid-template-columns: repeat(2, 1fr); }
+        nav a.link { display: none; }
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <a class="nav-logo" href="#top">
+        <img src="images/logo.webp" alt="Логотип">5 Тарелок
+    </a>
+    <span class="spacer"></span>
+    <a class="link" href="#about">О нас</a>
+    <a class="link" href="#gallery">Атмосфера</a>
+    <a class="link" href="#menu">Меню</a>
+    <a class="link" href="#contacts">Контакты</a>
+    <a class="nav-phone" href="tel:+79519175674">+7 (951) 917-56-74</a>
+</nav>
+
+<header id="top">
+    <img class="logo-badge" src="images/logo.webp" alt="Эмблема кафе 5 Тарелок">
+    <h1>Кафе <span>«5 Тарелок»</span></h1>
+    <p class="tagline">Домашняя кухня, ароматный мангал и тёплый приём —
+       как в гостях у бабушки, только быстрее.</p>
+    <div class="hero-buttons">
+        <a class="btn btn-main" href="#menu">Смотреть меню</a>
+        <a class="btn btn-ghost" href="#contacts">Как нас найти</a>
+    </div>
+</header>
+
+<section id="about">
+    <h2>О <span>нас</span><div class="line"></div></h2>
+    <p class="subtitle">Небольшое кафе с большой любовью к еде</p>
+    <div class="about-grid">
+        <img src="images/platter.webp" alt="Большое застолье в кафе">
+        <div>
+            <p>«5 Тарелок» — это место, где пахнет дымом мангала и свежим хлебом.
+               Мы готовим простую и честную еду: мясо на углях, запечённую птицу,
+               овощи гриль и домашние напитки.</p>
+            <p>Большие компании, семейные обеды и спокойные ужины —
+               у нас хватит тарелок на всех. Заходите, отведайте!</p>
+        </div>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>Атмосфера <span>и блюда</span><div class="line"></div></h2>
+    <p class="subtitle">Немного о том, что вас ждёт</p>
+    <div class="gallery">
+        <img src="images/grill_veg.webp" alt="Овощи гриль">
+        <img src="images/wings.webp" alt="Крылья на мангале">
+        <img src="images/chicken.webp" alt="Запечённая курица">
+        <img src="images/platter.webp" alt="Сборное блюдо на компанию">
+    </div>
+</section>
+
+<section id="menu">
+    <h2>Наше <span>меню</span><div class="line"></div></h2>
+    <p class="subtitle">Готовим на углях и с душой</p>
+    <div class="menu-grid">
+        <div class="dish">
+            <img src="images/wings.webp" alt="Крылья на мангале">
+            <div class="dish-body">
+                <div class="dish-top"><h3>Шашлык: куриные крылья</h3><span class="price">1 ₽</span></div>
+                <p>Маринованные куриные крылья на углях: румяные, с дымком, подаются с соусом.</p>
+            </div>
+        </div>
+        <div class="dish">
+            <img src="images/chicken.webp" alt="Запечённая курица">
+            <div class="dish-body">
+                <div class="dish-top"><h3>Курица гриль (1 шт.)</h3><span class="price">1 ₽</span></div>
+                <p>Целая курица с хрустящей корочкой — идеально на компанию.</p>
+            </div>
+        </div>
+        <div class="dish">
+            <img src="images/shawarma.webp" alt="Шаурма">
+            <div class="dish-body">
+                <div class="dish-top"><h3>Шаурма (1 шт.)</h3><span class="price">1 ₽</span></div>
+                <p>Лаваш, сочная начинка с мясом гриль и свежие овощи. На ходу или с собой.</p>
+            </div>
+        </div>
+        <div class="dish">
+            <img src="images/doner.webp" alt="Донар кебаб">
+            <div class="dish-body">
+                <div class="dish-top"><h3>Донар кебаб (1 шт.)</h3><span class="price">1 ₽</span></div>
+                <p>Мясо с дымком в пите с овощами и соусом. Сытно и по-домашнему.</p>
+            </div>
+        </div>
+    </div>
+    <p class="menu-note">* Цены в прайсе указаны как 1 ₽ — если это заглушки,
+       пришлите реальные, и я их сразу впишу. Актуальное меню уточняйте по телефону.</p>
+</section>
+
+<section id="contacts">
+    <h2>Контакты <span>и часы работы</span><div class="line"></div></h2>
+    <p class="subtitle">Ждём вас в гостях</p>
+    <div class="contacts-grid">
+        <div class="contact-card">
+            <h3>Как нас найти</h3>
+            <p>Адрес: <strong>г. Шахунья, Первомайская ул., 43А</strong></p>
+            <p>Телефон: <a href="tel:+79519175674">+7 (951) 917-56-74</a></p>
+            <p>Мы в соцсетях:
+               <a href="#" target="_blank" rel="noopener">ВКонтакте</a> ·
+               <a href="#" target="_blank" rel="noopener">Телеграм</a>
+            </p>
+        </div>
+        <div class="contact-card">
+            <h3>Часы работы</h3>
+            <ul>
+                <li>Понедельник — воскресенье: 09:00 — 22:00</li>
+                <li>Без перерывов и выходных</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <span style="color: var(--accent);">◆</span>
+    Кафе «5 Тарелок» · Готовим с любовью
+    <span style="color: var(--accent);">◆</span>
+</footer>
+
+</body>
+</html>
