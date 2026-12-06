@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Переходник на Дотабафф</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse at 50% 20%, #3a1a1a 0%, #0d0d0d 60%);
+            color: #c8c8c8;
+        }
+        h1 {
+            font-size: 42px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(255, 60, 0, 0.8);
+        }
+        .subtitle {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #9a6b5a;
+            letter-spacing: 2px;
+        }
+        .button {
+            margin-top: 50px;
+            display: inline-block;
+            padding: 20px 60px;
+            font-size: 22px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            color: #ffe0b0;
+            background: linear-gradient(180deg, #8a2f1d 0%, #5c1a0e 100%);
+            border: 2px solid #c88a4a;
+            border-radius: 4px;
+            box-shadow: 0 0 25px rgba(255, 100, 0, 0.4), inset 0 0 15px rgba(255, 150, 50, 0.2);
+            transition: all 0.2s ease;
+        }
+        .button:hover {
+            background: linear-gradient(180deg, #b53e22 0%, #7a2412 100%);
+            box-shadow: 0 0 40px rgba(255, 120, 0, 0.8), inset 0 0 20px rgba(255, 180, 80, 0.3);
+            transform: scale(1.05);
+            color: #ffffff;
+        }
+        .button:active {
+            transform: scale(0.97);
+        }
+        footer {
+            margin-top: 60px;
+            font-size: 13px;
+            color: #6b5545;
+        }
+        .rune {
+            width: 14px;
+            height: 14px;
+            display: inline-block;
+            margin: 0 10px;
+            background: #ff5a1f;
+            transform: rotate(45deg);
+            box-shadow: 0 0 12px #ff5a1f;
+        }
+    </style>
+</head>
+<body>
+    <h1>Переходник на Дотабафф</h1>
+    <p class="subtitle">ТЕЛЕПОРТ В МИР СТАТИСТИКИ</p>
+
+    <a class="button"
+       href="https://dota2.fandom.com/ru/wiki/DOTABUFF"
+       target="_blank" rel="noopener">
+        Войти в портал
+    </a>
+
+    <footer>
+        <span class="rune"></span>
+        Статистика ждёт своего героя
+        <span class="rune"></span>
+    </footer>
+</body>
+</html>
